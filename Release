@@ -6,22 +6,22 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+
-Date: Mon, 30 Nov 2026 06:07:50 +0000
+Date: Mon, 30 Nov 2026 06:22:59 +0000
 
-Date: Mon, 30 Nov 2026 06:07:50 +0000
+Date: Mon, 30 Nov 2026 06:22:59 +0000
 MD5Sum:
- 0f96b511c3cba7fb24563c0f2806a625              270 Release
- 8b2bc0acfbf440148a4558a00832dab5             2828 main/binary-iphoneos-arm64/Packages
- 6a69b22a2d6c57d4169509ed7a55a4c6             1330 main/binary-iphoneos-arm64/Packages.bz2
+ 3af8f0449c282176584a4d145a4a612e             2778 Packages
+ e470fcee7a1c8bc367936c90f6394a74             1323 Packages.bz2
+ 830316cdb3a0e3e21e7d7daa41dd1ea1              270 Release
 SHA1:
- d0d67b74af0827f6b8e8b3650adede244d238d91              270 Release
- 80a51434d7daece90dbcd94b1b4c6ab00283cbb2             2828 main/binary-iphoneos-arm64/Packages
- 493d645cc872923e4bef7dadab2c1d29c9925746             1330 main/binary-iphoneos-arm64/Packages.bz2
+ 42a554460e8cb6d8c671c94d8058a31984f6ad5a             2778 Packages
+ 03e6b12f2ae0bb1d4564d82c5700d34876064a93             1323 Packages.bz2
+ a17376b1f20a9b2343b598e9d3ac8baa4f975b88              270 Release
 SHA256:
- 14940f6c8d684e918e5cc58cec2a2456ef1d44d670a224e11d1f800be736d8da              270 Release
- 2d40b7255c81a16fcc14f027196828ae70b84dafeabfcb742950a274fc142f93             2828 main/binary-iphoneos-arm64/Packages
- 9b1d6f363835a055c73f8cb5f862da7d68f278d53e3227919c82b275bc848abe             1330 main/binary-iphoneos-arm64/Packages.bz2
+ a4fcabc7fc851a0e29873547a5ad513a521c495d04905d442aacf3ab6847b131             2778 Packages
+ 9da7b27c3d94917ff6327e87de70978445ea6180e7e53fd8d48903d114aa6c71             1323 Packages.bz2
+ 719c288e8ad4471cca7cab80332d542c5528fa0a8f0cfd781cfe5959e1fec56b              270 Release
 SHA512:
- ff7702915827c9faf64d50d7cf07011334371e34a5aab6cfe0ce75d0adbe9a5bb5ca55f356f2262927b80e001da9934e90b08e917098f0c68c966c82a8af7c0c              270 Release
- 67a01f6806882ae2c001c98865aedf2d4833f996a0f06a65fae123350e7365d104dada50238182783ef4cb26ab0cef0e06452be3aa4ffeada9ca3405dbf12d4f             2828 main/binary-iphoneos-arm64/Packages
- 595e0e75b1470125b6ee324d29ecb64523ef652bf09adae5a815cecea78874628b8717075dae16bdb752407c098c01b069a1ba6c9a52840f5a88ea875cdce3fe             1330 main/binary-iphoneos-arm64/Packages.bz2
+ 6b8f45460b7eaa97881e39f29204e3d912f693d9827cc4b9510b75ed7934d281707fade1d7e93d42a7b45337c42d2b82b4b4f3921f85d4875c79cc89f41f97dc             2778 Packages
+ 6b0f86c49463487a7b3a6dcc56fea30dd8dc931a38d41e083b16a04885facc2b151bf1312346b028c8966c23df756313ceeecb215d99a543f04be4e97d0a0e52             1323 Packages.bz2
+ 71086460096c319b3d88bd53eaf04fe28024b11746d5d2103a6ece2cc9aec1e6a2a18bae130256dded1d2a106550049d58f3ab5485519c29c3d8cfb069d0859c              270 Release
