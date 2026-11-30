@@ -2,7 +2,7 @@ name: Auto Generate Rootless APT Repo Index
 on:
   push:
     branches: [ master ]
-  workflow_dispatch: # 增加手动触发按钮，方便测试
+  workflow_dispatch: 
 
 jobs:
   generate-index:
@@ -20,40 +20,44 @@ jobs:
 
       - name: Prepare standard directories & clean old files
         run: |
-          # 自动创建标准 APT 目录
-          mkdir -p dists/stable/main/binary-iphoneos-arm64
-          # 清理根目录以前生成的旧文件，防止冲突
+          # 彻底清理旧目录，防止残留错误文件
+          rm -rf dists
           rm -f Packages Packages.bz2 Release
+          mkdir -p dists/stable/main/binary-iphoneos-arm64
 
       - name: Build Packages index & auto-fix paths
         run: |
-          # 在根目录扫描 debs 生成临时 Packages，路径默认是 ./debs/
+          # 生成索引并自动修正相对路径
           dpkg-scanpackages -m ./debs /dev/null > Packages
-          # 使用 sed 自动将相对路径替换为标准目录下的 4 级向上相对路径 (../../../../debs/)
           sed 's|Filename: ./debs/|Filename: ../../../../debs/|g' Packages > dists/stable/main/binary-iphoneos-arm64/Packages
-          # 压缩文件
+          # 压缩索引
           bzip2 -k -f dists/stable/main/binary-iphoneos-arm64/Packages
-          # 删掉根目录的临时文件
           rm Packages
 
       - name: Generate Release file (rootless iphoneos-arm64)
         run: |
-          # 直接指定目录生成，不使用 cd 切换
-          apt-ftparchive release dists/stable > dists/stable/Release
-          echo 'Origin: Sunny' >> dists/stable/Release
-          echo 'Label: Sunny' >> dists/stable/Release
-          echo 'Suite: stable' >> dists/stable/Release
-          echo 'Version: 1.0' >> dists/stable/Release
-          echo 'Codename: ios' >> dists/stable/Release
-          echo 'Description: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+' >> dists/stable/Release
-          echo 'Architectures: iphoneos-arm64' >> dists/stable/Release
-          echo 'Components: main' >> dists/stable/Release
+          cd dists/stable
+          # 用 printf 严格写入基础信息，确保绝对没有多余的隐藏字符
+          printf "Origin: Sunny\n" > Release
+          printf "Label: Sunny\n" >> Release
+          printf "Suite: stable\n" >> Release
+          printf "Version: 1.0\n" >> Release
+          printf "Codename: ios\n" >> Release
+          printf "Architectures: iphoneos-arm64\n" >> Release
+          printf "Components: main\n" >> Release
+          printf "Description: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+\n" >> Release
+          # 加入当前时间，Sileo 对这个字段要求极严
+          printf "Date: %s\n" "$(date -Ru)" >> Release
+          printf "\n" >> Release
+          # 自动计算校验码并追加
+          apt-ftparchive release . >> Release
+          cd ../..
 
       - name: Commit & Push changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          # 只提交 dists 文件夹下的索引文件
-          git add dists/
+          # 使用 -A 提交所有的变动（包含新增的 dists 和删除的根目录文件）
+          git add -A
           git commit -m "[Auto] Update standard APT repo metadata & index" || echo "Nothing to commit"
           git push
