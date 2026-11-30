@@ -1,4 +1,4 @@
-name: Auto Generate Dual APT Repo (Flat + Dist)
+name: Auto Generate Flat APT Repo (Root)
 on:
   push:
     branches: [ master ]
@@ -18,33 +18,21 @@ jobs:
           sudo apt update
           sudo apt install -y dpkg-dev apt-utils bzip2
 
-      - name: Prepare directories & clean old files
+      - name: Prepare & Clean
         run: |
-          # 创建 .nojekyll 防止 dists 文件夹被忽略
           touch .nojekyll
-          # 清理旧的索引文件，防止残留
-          rm -f Packages Packages.bz2 Release
           rm -rf dists
-          # 创建标准 APT 目录
-          mkdir -p dists/stable/main/binary-iphoneos-arm64
+          rm -f Packages Packages.bz2 Release
 
-      - name: Build Packages index (Flat / Root)
+      - name: Build Packages index
         run: |
-          # 1. 生成根目录的平铺索引（供不支持 dists 的老旧环境读取）
+          # 直接生成在根目录，路径就是 ./debs/
           dpkg-scanpackages -m ./debs /dev/null > Packages
           bzip2 -k -f Packages
 
-      - name: Build Packages index (Dists / Standard)
-        run: |
-          # 2. 生成 dists 目录的标准索引
-          # 关键：修正相对路径，因为 Packages 位于 dists/stable/main/binary-iphoneos-arm64/ 下
-          sed 's|Filename: ./debs/|Filename: ../../../../debs/|g' Packages > dists/stable/main/binary-iphoneos-arm64/Packages
-          bzip2 -k -f dists/stable/main/binary-iphoneos-arm64/Packages
-
       - name: Generate Release file
         run: |
-          # 3. 生成标准目录下的 Release 文件
-          cd dists/stable
+          # 生成平铺源的 Release 文件
           printf "Origin: Sunny\n" > Release
           printf "Label: Sunny\n" >> Release
           printf "Suite: stable\n" >> Release
@@ -56,16 +44,11 @@ jobs:
           printf "Date: %s\n" "$(date -Ru)" >> Release
           printf "\n" >> Release
           apt-ftparchive release . >> Release
-          cd ../..
-          
-          # 4. 复制一份 Release 到根目录，供平铺源使用
-          cp dists/stable/Release Release
 
       - name: Commit & Push changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          # 提交所有变动
           git add -A
-          git commit -m "[Auto] Update APT repo (Dual: Flat & Dist)" || echo "Nothing to commit"
+          git commit -m "[Auto] Update Flat APT repo" || echo "Nothing to commit"
           git push
