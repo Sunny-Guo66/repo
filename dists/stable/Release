@@ -6,22 +6,22 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+
-Date: Mon, 30 Nov 2026 05:57:53 +0000
+Date: Mon, 30 Nov 2026 06:04:04 +0000
 
-Date: Mon, 30 Nov 2026 05:57:53 +0000
+Date: Mon, 30 Nov 2026 06:04:04 +0000
 MD5Sum:
- 8279acb8bbff2fe94250f7a3eed95883              270 Release
+ fb2c873fd0357f2ca05e1711aa2f780e              270 Release
  8b2bc0acfbf440148a4558a00832dab5             2828 main/binary-iphoneos-arm64/Packages
  6a69b22a2d6c57d4169509ed7a55a4c6             1330 main/binary-iphoneos-arm64/Packages.bz2
 SHA1:
- 6b3b45efc98d5e08f4fe3d0764ef45094907d278              270 Release
+ 1481a7387bfa02e58f749fcf25ff1ad01349738e              270 Release
  80a51434d7daece90dbcd94b1b4c6ab00283cbb2             2828 main/binary-iphoneos-arm64/Packages
  493d645cc872923e4bef7dadab2c1d29c9925746             1330 main/binary-iphoneos-arm64/Packages.bz2
 SHA256:
- bd3051927fc0a5f1ad042808e2ffca39b99ea71b314b3d167dfccf3db5bf10d4              270 Release
+ a58d740c103258ce8a0382b9c9ce22ae24cc954e5b2a2611966ed7e1f9a139d7              270 Release
  2d40b7255c81a16fcc14f027196828ae70b84dafeabfcb742950a274fc142f93             2828 main/binary-iphoneos-arm64/Packages
  9b1d6f363835a055c73f8cb5f862da7d68f278d53e3227919c82b275bc848abe             1330 main/binary-iphoneos-arm64/Packages.bz2
 SHA512:
- 1109be77ca34d00f1323b003bc1c8a9fd40b3c5cc69986b9dad58bf5d251eb9a8901199782f8450096d77d70b6d4215d164b93e9b3dd9588403e54a31abaf89f              270 Release
+ a94f6218d3b72485b1f570386caa9b0bb1fad3ddbadec06759867a4ca13026609bc8fc2b0a5b15e36631673b2c954a5bf00e3fcd775969e458d83c6313e90e77              270 Release
  67a01f6806882ae2c001c98865aedf2d4833f996a0f06a65fae123350e7365d104dada50238182783ef4cb26ab0cef0e06452be3aa4ffeada9ca3405dbf12d4f             2828 main/binary-iphoneos-arm64/Packages
  595e0e75b1470125b6ee324d29ecb64523ef652bf09adae5a815cecea78874628b8717075dae16bdb752407c098c01b069a1ba6c9a52840f5a88ea875cdce3fe             1330 main/binary-iphoneos-arm64/Packages.bz2
