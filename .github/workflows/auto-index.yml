@@ -1,8 +1,8 @@
-name: Auto Generate Rootless APT Repo Index
+name: Auto Generate Flat APT Repo
 on:
   push:
     branches: [ master ]
-  workflow_dispatch: 
+  workflow_dispatch:
 
 jobs:
   generate-index:
@@ -10,54 +10,20 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
-
-      - name: Install dpkg-dev, apt-utils & bzip2
+      - uses: actions/checkout@v4
+      - name: Install dpkg-dev & bzip2
+        run: sudo apt update && sudo apt install -y dpkg-dev bzip2
+      - name: Build Packages
         run: |
-          sudo apt update
-          sudo apt install -y dpkg-dev apt-utils bzip2
-
-      - name: Prepare standard directories & clean old files
-        run: |
-          # 彻底清理旧目录，防止残留错误文件
-          rm -rf dists
-          rm -f Packages Packages.bz2 Release
-          mkdir -p dists/stable/main/binary-iphoneos-arm64
-
-      - name: Build Packages index & auto-fix paths
-        run: |
-          # 生成索引并自动修正相对路径
           dpkg-scanpackages -m ./debs /dev/null > Packages
-          sed 's|Filename: ./debs/|Filename: ../../../../debs/|g' Packages > dists/stable/main/binary-iphoneos-arm64/Packages
-          # 压缩索引
-          bzip2 -k -f dists/stable/main/binary-iphoneos-arm64/Packages
-          rm Packages
-
-      - name: Generate Release file (rootless iphoneos-arm64)
+          bzip2 -k -f Packages
+      - name: Generate Release
         run: |
-          cd dists/stable
-          # 用 printf 严格写入基础信息，确保绝对没有多余的隐藏字符
-          printf "Origin: Sunny\n" > Release
-          printf "Label: Sunny\n" >> Release
-          printf "Suite: stable\n" >> Release
-          printf "Version: 1.0\n" >> Release
-          printf "Codename: ios\n" >> Release
-          printf "Architectures: iphoneos-arm64\n" >> Release
-          printf "Components: main\n" >> Release
-          printf "Description: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+\n" >> Release
-          # 加入当前时间，Sileo 对这个字段要求极严
-          printf "Date: %s\n" "$(date -Ru)" >> Release
-          printf "\n" >> Release
-          # 自动计算校验码并追加
-          apt-ftparchive release . >> Release
-          cd ../..
-
-      - name: Commit & Push changes
+          printf "Origin: Sunny\nLabel: Sunny\nSuite: stable\nVersion: 1.0\nCodename: ios\nArchitectures: iphoneos-arm64\nComponents: main\nDescription: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+\n" > Release
+      - name: Commit
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          # 使用 -A 提交所有的变动（包含新增的 dists 和删除的根目录文件）
           git add -A
-          git commit -m "[Auto] Update standard APT repo metadata & index" || echo "Nothing to commit"
+          git commit -m "[Auto] Update flat repo" || echo "No changes"
           git push
