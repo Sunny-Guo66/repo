@@ -1,4 +1,4 @@
-name: Auto Generate Rootless APT Repo Index
+name: Auto Generate Dual APT Repo (Flat + Dist)
 on:
   push:
     branches: [ master ]
@@ -18,50 +18,54 @@ jobs:
           sudo apt update
           sudo apt install -y dpkg-dev apt-utils bzip2
 
-      - name: Setup standard directories & Create .nojekyll
+      - name: Prepare directories & clean old files
         run: |
-          # 创建 .nojekyll 空文件，防止 GitHub Pages 忽略 dists 文件夹
+          # 创建 .nojekyll 防止 dists 文件夹被忽略
           touch .nojekyll
-          
-          # 清理根目录旧的平铺文件和旧的 dists 文件夹
+          # 清理旧的索引文件，防止残留
           rm -f Packages Packages.bz2 Release
           rm -rf dists
-          
           # 创建标准 APT 目录
           mkdir -p dists/stable/main/binary-iphoneos-arm64
 
-      - name: Build Packages index & auto-fix paths
+      - name: Build Packages index (Flat / Root)
         run: |
-          # 在根目录扫描 debs 生成临时 Packages
+          # 1. 生成根目录的平铺索引（供不支持 dists 的老旧环境读取）
           dpkg-scanpackages -m ./debs /dev/null > Packages
-          # 自动将相对路径替换为标准目录下的 4 级向上相对路径
-          sed 's|Filename: ./debs/|Filename: ../../../../debs/|g' Packages > dists/stable/main/binary-iphoneos-arm64/Packages
-          # 压缩索引
-          bzip2 -k -f dists/stable/main/binary-iphoneos-arm64/Packages
-          # 删掉根目录的临时文件
-          rm Packages
+          bzip2 -k -f Packages
 
-      - name: Generate Release file (rootless iphoneos-arm64)
+      - name: Build Packages index (Dists / Standard)
         run: |
-          # 严格写入 Release 头部信息
-          printf "Origin: Sunny\n" > dists/stable/Release
-          printf "Label: Sunny\n" >> dists/stable/Release
-          printf "Suite: stable\n" >> dists/stable/Release
-          printf "Version: 1.0\n" >> dists/stable/Release
-          printf "Codename: ios\n" >> dists/stable/Release
-          printf "Architectures: iphoneos-arm64\n" >> dists/stable/Release
-          printf "Components: main\n" >> dists/stable/Release
-          printf "Description: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+\n" >> dists/stable/Release
-          printf "Date: %s\n" "$(date -Ru)" >> dists/stable/Release
-          printf "\n" >> dists/stable/Release
-          # 追加校验码
-          apt-ftparchive release dists/stable >> dists/stable/Release
+          # 2. 生成 dists 目录的标准索引
+          # 关键：修正相对路径，因为 Packages 位于 dists/stable/main/binary-iphoneos-arm64/ 下
+          sed 's|Filename: ./debs/|Filename: ../../../../debs/|g' Packages > dists/stable/main/binary-iphoneos-arm64/Packages
+          bzip2 -k -f dists/stable/main/binary-iphoneos-arm64/Packages
+
+      - name: Generate Release file
+        run: |
+          # 3. 生成标准目录下的 Release 文件
+          cd dists/stable
+          printf "Origin: Sunny\n" > Release
+          printf "Label: Sunny\n" >> Release
+          printf "Suite: stable\n" >> Release
+          printf "Version: 1.0\n" >> Release
+          printf "Codename: ios\n" >> Release
+          printf "Architectures: iphoneos-arm64\n" >> Release
+          printf "Components: main\n" >> Release
+          printf "Description: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+\n" >> Release
+          printf "Date: %s\n" "$(date -Ru)" >> Release
+          printf "\n" >> Release
+          apt-ftparchive release . >> Release
+          cd ../..
+          
+          # 4. 复制一份 Release 到根目录，供平铺源使用
+          cp dists/stable/Release Release
 
       - name: Commit & Push changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          # -A 提交所有变动（包括新增 dists、新增 .nojekyll、删除根目录旧文件）
+          # 提交所有变动
           git add -A
-          git commit -m "[Auto] Update standard APT repo & Add .nojekyll" || echo "Nothing to commit"
+          git commit -m "[Auto] Update APT repo (Dual: Flat & Dist)" || echo "Nothing to commit"
           git push
