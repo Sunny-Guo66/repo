@@ -6,22 +6,22 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+
-Date: Mon, 30 Nov 2026 06:22:59 +0000
+Date: Mon, 30 Nov 2026 06:24:08 +0000
 
-Date: Mon, 30 Nov 2026 06:22:59 +0000
+Date: Mon, 30 Nov 2026 06:24:08 +0000
 MD5Sum:
  3af8f0449c282176584a4d145a4a612e             2778 Packages
  e470fcee7a1c8bc367936c90f6394a74             1323 Packages.bz2
- 830316cdb3a0e3e21e7d7daa41dd1ea1              270 Release
+ 8e607b72fd0f8aefa6389a78d552967e              270 Release
 SHA1:
  42a554460e8cb6d8c671c94d8058a31984f6ad5a             2778 Packages
  03e6b12f2ae0bb1d4564d82c5700d34876064a93             1323 Packages.bz2
- a17376b1f20a9b2343b598e9d3ac8baa4f975b88              270 Release
+ 02d8b496bb157fb7c0fbb8a2b1b63c5245f1d822              270 Release
 SHA256:
  a4fcabc7fc851a0e29873547a5ad513a521c495d04905d442aacf3ab6847b131             2778 Packages
  9da7b27c3d94917ff6327e87de70978445ea6180e7e53fd8d48903d114aa6c71             1323 Packages.bz2
- 719c288e8ad4471cca7cab80332d542c5528fa0a8f0cfd781cfe5959e1fec56b              270 Release
+ 4828112f5f5cea6db05a9820a9b1ef2a4385df7d54dbaed1dd7c188765782f5e              270 Release
 SHA512:
  6b8f45460b7eaa97881e39f29204e3d912f693d9827cc4b9510b75ed7934d281707fade1d7e93d42a7b45337c42d2b82b4b4f3921f85d4875c79cc89f41f97dc             2778 Packages
  6b0f86c49463487a7b3a6dcc56fea30dd8dc931a38d41e083b16a04885facc2b151bf1312346b028c8966c23df756313ceeecb215d99a543f04be4e97d0a0e52             1323 Packages.bz2
- 71086460096c319b3d88bd53eaf04fe28024b11746d5d2103a6ece2cc9aec1e6a2a18bae130256dded1d2a106550049d58f3ab5485519c29c3d8cfb069d0859c              270 Release
+ f54a20befe4c345d15a03408fe3afd938a6ae663f719548648b6530bbbcb9d90bff169b6b385d15e95f1ec42745fa217d6138f293b1033de05524fa781dad801              270 Release
