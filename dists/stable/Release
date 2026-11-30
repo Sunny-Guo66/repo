@@ -1,18 +1,18 @@
-Date: Mon, 30 Nov 2026 05:28:59 +0000
+Date: Mon, 30 Nov 2026 05:29:53 +0000
 MD5Sum:
- 7e233bae0de1613a1c3d0f61e404f15a               38 Release
+ 2130794f5d5a97bcf974f4c8f352823d               38 Release
  8b2bc0acfbf440148a4558a00832dab5             2828 main/binary-iphoneos-arm64/Packages
  6a69b22a2d6c57d4169509ed7a55a4c6             1330 main/binary-iphoneos-arm64/Packages.bz2
 SHA1:
- 8d2035d0f76261a67cbd5b997b0abdf5558cf7de               38 Release
+ e4fb0caf54645e8f89a7a9259867a577a905f0c9               38 Release
  80a51434d7daece90dbcd94b1b4c6ab00283cbb2             2828 main/binary-iphoneos-arm64/Packages
  493d645cc872923e4bef7dadab2c1d29c9925746             1330 main/binary-iphoneos-arm64/Packages.bz2
 SHA256:
- 977efc45fe2855c32a371d63636d5eec045351a9e5f9bfcc67a7cf529826f249               38 Release
+ 0d9fcde1d50cd3317cbbf12808cd73c98c42476d158a2459d1949245ed0e1dcd               38 Release
  2d40b7255c81a16fcc14f027196828ae70b84dafeabfcb742950a274fc142f93             2828 main/binary-iphoneos-arm64/Packages
  9b1d6f363835a055c73f8cb5f862da7d68f278d53e3227919c82b275bc848abe             1330 main/binary-iphoneos-arm64/Packages.bz2
 SHA512:
- 61379bf058bc6163a788a3f2eaef966c385a1bdcb931331509a140cda6c9ac2008f5a72a81c2d7fea8fced4a79061649c131a8a2769ca972d23a2ea79efcd9a6               38 Release
+ 4de430e9e670281e526f390ae30b408f93b04bd5a5ca92ebe641f5238310227b0ce7235b60e64064c22b3ef2e6deaa9c68a2fdf7a4ac686a68999410157ccbb9               38 Release
  67a01f6806882ae2c001c98865aedf2d4833f996a0f06a65fae123350e7365d104dada50238182783ef4cb26ab0cef0e06452be3aa4ffeada9ca3405dbf12d4f             2828 main/binary-iphoneos-arm64/Packages
  595e0e75b1470125b6ee324d29ecb64523ef652bf09adae5a815cecea78874628b8717075dae16bdb752407c098c01b069a1ba6c9a52840f5a88ea875cdce3fe             1330 main/binary-iphoneos-arm64/Packages.bz2
 Origin: Sunny
