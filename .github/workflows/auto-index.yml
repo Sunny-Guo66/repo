@@ -2,6 +2,7 @@ name: Auto Generate Rootless APT Repo Index
 on:
   push:
     branches: [ master ]
+  workflow_dispatch: # 增加手动触发按钮，方便你在网页上直接点击测试
 
 jobs:
   generate-index:
@@ -17,14 +18,28 @@ jobs:
           sudo apt update
           sudo apt install -y dpkg-dev apt-utils bzip2
 
-      - name: Build Packages index
-        run: dpkg-scanpackages -m ./debs /dev/null > Packages
+      - name: Prepare standard directories & clean old files
+        run: |
+          # 自动创建标准 APT 目录
+          mkdir -p dists/stable/main/binary-iphoneos-arm64
+          # 清理根目录以前生成的旧文件，防止冲突
+          rm -f Packages Packages.bz2 Release
 
-      - name: Compress Packages.bz2
-        run: bzip2 -k -f Packages
+      - name: Build Packages index & auto-fix paths
+        run: |
+          # 在根目录扫描 debs 生成临时 Packages，路径默认是 ./debs/
+          dpkg-scanpackages -m ./debs /dev/null > Packages
+          # 使用 sed 自动将相对路径替换为标准目录下的 4 级向上相对路径 (../../../../debs/)
+          sed 's|Filename: ./debs/|Filename: ../../../../debs/|g' Packages > dists/stable/main/binary-iphoneos-arm64/Packages
+          # 压缩文件
+          bzip2 -k -f dists/stable/main/binary-iphoneos-arm64/Packages
+          # 删掉根目录的临时文件
+          rm Packages
 
       - name: Generate Release file (rootless iphoneos-arm64)
         run: |
+          cd dists/stable
+          # 自动生成正确的 Release，日期会自动使用当前真实时间
           apt-ftparchive release . > Release
           echo 'Origin: Sunny' >> Release
           echo 'Label: Sunny' >> Release
@@ -37,8 +52,10 @@ jobs:
 
       - name: Commit & Push changes
         run: |
+          cd ../..
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add Packages Packages.bz2 Release
-          git commit -m "[Auto] Update repo metadata & index" || echo "Nothing to commit"
+          # 只提交 dists 文件夹下的索引文件
+          git add dists/
+          git commit -m "[Auto] Update standard APT repo metadata & index" || echo "Nothing to commit"
           git push
