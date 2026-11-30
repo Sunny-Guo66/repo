@@ -1,0 +1,25 @@
+Date: Mon, 30 Nov 2026 05:23:19 +0000
+MD5Sum:
+ 4206119db01f96d20defd481cfef1bf4               38 Release
+ 8b2bc0acfbf440148a4558a00832dab5             2828 main/binary-iphoneos-arm64/Packages
+ 6a69b22a2d6c57d4169509ed7a55a4c6             1330 main/binary-iphoneos-arm64/Packages.bz2
+SHA1:
+ 5b5ef82feda18cbc79173ce0fdc515e4d096a0c5               38 Release
+ 80a51434d7daece90dbcd94b1b4c6ab00283cbb2             2828 main/binary-iphoneos-arm64/Packages
+ 493d645cc872923e4bef7dadab2c1d29c9925746             1330 main/binary-iphoneos-arm64/Packages.bz2
+SHA256:
+ e3572da8e0e5fdec91eca21258a0d08a04345594d32b1072179c1269102b8fef               38 Release
+ 2d40b7255c81a16fcc14f027196828ae70b84dafeabfcb742950a274fc142f93             2828 main/binary-iphoneos-arm64/Packages
+ 9b1d6f363835a055c73f8cb5f862da7d68f278d53e3227919c82b275bc848abe             1330 main/binary-iphoneos-arm64/Packages.bz2
+SHA512:
+ 8a2da0fca103053a8135b48492f97f73ee34f6762e7e6a10cd7e17bd2dd9c42e6742a7c1c5287d25f66307948b9e8916409d32a30ad17d3352a460129a737534               38 Release
+ 67a01f6806882ae2c001c98865aedf2d4833f996a0f06a65fae123350e7365d104dada50238182783ef4cb26ab0cef0e06452be3aa4ffeada9ca3405dbf12d4f             2828 main/binary-iphoneos-arm64/Packages
+ 595e0e75b1470125b6ee324d29ecb64523ef652bf09adae5a815cecea78874628b8717075dae16bdb752407c098c01b069a1ba6c9a52840f5a88ea875cdce3fe             1330 main/binary-iphoneos-arm64/Packages.bz2
+Origin: Sunny
+Label: Sunny
+Suite: stable
+Version: 1.0
+Codename: ios
+Description: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+
+Architectures: iphoneos-arm64
+Components: main
