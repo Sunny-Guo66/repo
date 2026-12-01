@@ -6,22 +6,22 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Sunny 个人Rootless无根插件源，适配iPhone15Pro iOS17.0+
-Date: Tue, 01 Dec 2026 10:08:18 +0000
+Date: Tue, 01 Dec 2026 10:11:15 +0000
 
-Date: Tue, 01 Dec 2026 10:08:18 +0000
+Date: Tue, 01 Dec 2026 10:11:15 +0000
 MD5Sum:
- d2e081807562855e3987ddbc780190a7             3106 Packages
- 305568b6b336bcd293f3f46c3e7ffe10             1255 Packages.bz2
- 3b571a0dd903625b5efc4864b3b660ff              270 Release
+ a4893ea475593ac10b1ddf9c85fea803             2582 Packages
+ 850a06d5a3b94b51c335d4bf13879e62             1171 Packages.bz2
+ 2cd4c3db42fb213a33188b76aee1b4ad              270 Release
 SHA1:
- d890e853901f791aade31432ef8597b36470c4de             3106 Packages
- ebdaa14e913e271f0d3734fd2e6031614a331bd7             1255 Packages.bz2
- 8f6f2911b2cc42b424cb3b6518ba4f9784a25c2b              270 Release
+ 4fea3b449eff274656b4e26d851173611cdd25d1             2582 Packages
+ e3e638c4d83b9bc5548dae951fd3921056f59fdd             1171 Packages.bz2
+ 84cf2ebc6aff24c62fd6d0ef16c11aa85292a040              270 Release
 SHA256:
- b64a7e5dc9167c7daea2be28ec50566430a50e9955518f51c2d825fe67fd3943             3106 Packages
- a8259b7a57b35335d2aea3f1116e7fbd94ea5b40e1f91ca9618e0c6d772e35f2             1255 Packages.bz2
- 1b047e221abee5eea112f88dff9709e6d3b8ffc2928053df55b0c8ce145f3417              270 Release
+ 923cfe4925e6c03475726154b68ceed9201d48f5fc08d4752231e850ea1e6988             2582 Packages
+ 5890a9c191b9b25ef86e5103f5c007600e3320630274be1b9aa85d6984e4b25c             1171 Packages.bz2
+ 15d8e29b609e63317d4ea65dcf34b373676214aec516864bc859e86ea486efb0              270 Release
 SHA512:
- 0659f665eed8d9b6878b7607b5867b1fb244fd992c074df8c614ea778d549a006fc28ebdcf14bf5ae33c54f3cca936a383ea844710a2f25582eb7cdfc97ad31c             3106 Packages
- 62877291cf82209dfefcccd241d5accfe05b36f5d59fa09db4e171c71030e97e7cb9c770a1fead584bcbd759fb91c860169cc8a67bf45ff4facff1cf23250531             1255 Packages.bz2
- c3cd35db1f1a39fb62314711ecdc64b4ffadde10a417c330a67980065d24ba396fc949d064d14a48ac6adfc013e2c6d1306547a58ce5bb1f9baf63186d3e9dad              270 Release
+ e57755dc0a7b84d60e50e75ad1c147f95e3acbe0ffec25043171f96a28d967fefb7ef46a692877c59d32b77aabff91987ecea5808456c32db848612d37022aa2             2582 Packages
+ 7b3dd33df7a24a31607928135c6af5889075cbdda71d59816d2dfd49dc2c7186c8e6c8b4d549e501ab449c58bd98642f7405362603aa5885e4dc4ff317a3a393             1171 Packages.bz2
+ e398270da257824692c49ef4bdc90b5490f8573dd09c6d92acc62db5dbf2dfa2440edad72fff9c7286e7c97a1edb0aa3b35dbc56399aacf2e1c0d7b44f1d16e4              270 Release
