@@ -14,6 +14,56 @@ Description: 把状态栏5G+替换成5Gᴀ，2.0版新增适配CarPlay
 Author: Sunny-Guo
 Name: Replace5GA
 
+Package: com.sunny-guo.replace5gplus.roothide
+Version: 2.0
+Architecture: iphoneos-arm64e
+Maintainer: Sunny-Guo
+Installed-Size: 168
+Depends: mobilesubstrate
+Filename: ./debs/com.sunny-guo.replace5gplus.roothide_2.0_iphoneos-arm64e.deb
+Size: 4094
+MD5sum: c0d7c9c8ff9e526cba504bab64c1cd45
+SHA1: 8f88d5adfbbc412da3c6985b0aa1644eecf3e480
+SHA256: 268afa87594d9a8f0ef78978b1c08a59e17b8dc2041beccc38b963bb815290e0
+Section: Tweaks
+Description: 把状态栏5G+替换成5Gᴀ，2.0版新增适配CarPlay
+Author: Sunny-Guo
+Name: Replace5GA
+
+Package: com.sunny-guo.volumedownfloater
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Sunny-Guo
+Installed-Size: 208
+Depends: mobilesubstrate
+Filename: ./debs/com.sunny-guo.volumedownfloater_1.0.0_iphoneos-arm64.deb
+Size: 20924
+MD5sum: b4f0ea88bc15252711e000935aa6add7
+SHA1: 0caedb91f8609ff5dc6452500574123b5d86bb96
+SHA256: 78a49a9b2ab631224607e82e0505f741abb63b2337cccc9735f35ba58f16e213
+Section: Tweaks
+Description: 自用
+  配合控制台ipa，王者一键秒换装。
+Author: Sunny-Guo
+Name: VolumeDownFloater
+
+Package: com.sunny-guo.volumedownfloater.roothide
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Maintainer: Sunny-Guo
+Installed-Size: 208
+Depends: mobilesubstrate
+Filename: ./debs/com.sunny-guo.volumedownfloater.roothide_1.0.0_iphoneos-arm64e.deb
+Size: 20830
+MD5sum: e25f8c5eb5abfdc496ac448d18adfa5a
+SHA1: 5651db0b3c82e17a5896b8767a103ea267ca0a49
+SHA256: 6d6a2def361b3885bf67b183ef0c1f490e14bc22e4ce633cfb054181ceb97a33
+Section: Tweaks
+Description: 自用
+  配合控制台ipa，王者一键秒换装。
+Author: Sunny-Guo
+Name: VolumeDownFloater
+
 Package: com.yourname.replace5gplus
 Version: 1.0
 Architecture: iphoneos-arm64
