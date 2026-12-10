@@ -14,6 +14,22 @@ Description: 把状态栏5G+替换成5Gᴀ，2.0版新增适配CarPlay
 Author: Sunny-Guo
 Name: Replace5GA
 
+Package: com.sunny-guo.replace5gplus
+Version: 3.0
+Architecture: iphoneos-arm64
+Maintainer: Sunny-Guo
+Installed-Size: 168
+Depends: mobilesubstrate
+Filename: ./debs/com.sunny-guo.replace5gplus_3.0_iphoneos-arm64.deb
+Size: 4458
+MD5sum: 44372a2a8c3cca5fdc673ac6f8af5f8f
+SHA1: 1493824ed3feac22f538edf4c55c38c2f053ee17
+SHA256: eca44d84ea8d8a17dc2f02ae8c7a10aa3c19eddf92d24c2c259a85ec203ae498
+Section: Tweaks
+Description: 把状态栏5G+替换成5Gᴀ，2.0版新增适配CarPlay，3.0版新增CarPlay电池原生数字百分比。
+Author: Sunny-Guo
+Name: Replace5GA
+
 Package: com.sunny-guo.replace5gplus.roothide
 Version: 2.0
 Architecture: iphoneos-arm64e
@@ -27,6 +43,22 @@ SHA1: 8f88d5adfbbc412da3c6985b0aa1644eecf3e480
 SHA256: 268afa87594d9a8f0ef78978b1c08a59e17b8dc2041beccc38b963bb815290e0
 Section: Tweaks
 Description: 把状态栏5G+替换成5Gᴀ，2.0版新增适配CarPlay
+Author: Sunny-Guo
+Name: Replace5GA
+
+Package: com.sunny-guo.replace5gplus.roothide
+Version: 3.0
+Architecture: iphoneos-arm64e
+Maintainer: Sunny-Guo
+Installed-Size: 168
+Depends: mobilesubstrate
+Filename: ./debs/com.sunny-guo.replace5gplus.roothide_3.0_iphoneo.deb
+Size: 4408
+MD5sum: 4a04862cfa6c64cba516d252e6c85aa9
+SHA1: 1332d952ce0a2a274b66f5b9d96b6871f09dab90
+SHA256: 26a46a3bcb3b316330fbc7c3a607931518853a031fd473ce366df40d48df1b75
+Section: Tweaks
+Description: 把状态栏5G+替换成5Gᴀ，2.0版新增适配CarPlay，3.0版新增CarPlay电池原生数字百分比。
 Author: Sunny-Guo
 Name: Replace5GA
 
